@@ -1,0 +1,22 @@
+{
+    "dataset": "PoseLift",
+    "task": "Offline academic movement anomaly evaluation",
+    "device": "cpu",
+    "seed": 42,
+    "train_segments": 11268,
+    "test_segments": 2942,
+    "segment_length": 24,
+    "train_stride": 6,
+    "test_stride": 1,
+    "keypoints": 18,
+    "model_confidence": false,
+    "primary_model": "STG-NF",
+    "comparison_model": "Isolation Forest",
+    "evaluation_metrics": [
+        "ROC-AUC",
+        "PR-AUC",
+        "Precision",
+        "Recall",
+        "F1"
+    ]
+}

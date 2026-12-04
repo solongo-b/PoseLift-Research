@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+dataset/
+dataset_processed/
+STG-NF/data/
+*.zip
+*.pt
+*.pth
+*.pkl
+# Training artifacts and research data
+STG-NF/runs/
+STG-NF-original/
+*.pth.tar
+*.joblib
+results/evaluation/stg_nf_8epoch_frame_scores/
+STG-NF/results/csv_files/
+
+# Detailed research audit artifacts
+results/raw_dataset_hashes.csv
+results/preprocessing_track_details.csv
+results/track_gap_details.csv
+results/invalid_confidence_values.csv
+results/evaluation/model_checkpoint_hashes.csv
+results/*_log.txt
+results/stg_nf_source_review.txt
+results/stg_nf_model_review.txt
