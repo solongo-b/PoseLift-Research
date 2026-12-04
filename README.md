@@ -36,3 +36,10 @@ https://github.com/TeCSAR-UNCC/PoseLift
 - Synthetic Isolation Forest results are not directly comparable
 - No individual criminal intent prediction
 - Dataset and model checkpoints are stored locally
+
+## AI Tools Used
+- ChatGPT: Python coding assistance, debugging,
+  data analysis, evaluation methodology and documentation.
+- Generated code and experimental outputs are reviewed
+  and validated locally by the project team.
+
