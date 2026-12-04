@@ -26,3 +26,14 @@ results/evaluation/model_checkpoint_hashes.csv
 results/*_log.txt
 results/stg_nf_source_review.txt
 results/stg_nf_model_review.txt
+
+# Local experiment outputs
+/STG-NF/iforest_train_scores.npy
+/STG-NF/iforest_test_scores.npy
+
+# Superseded local artifacts
+/results/evaluation/final_model_comparison.csv
+/scripts/99_final_word_report.py
+
+# Microsoft Word temporary files
+~$*.docx
