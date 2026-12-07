@@ -16,6 +16,13 @@ STG-NF-original/
 *.joblib
 results/evaluation/stg_nf_8epoch_frame_scores/
 STG-NF/results/csv_files/
+.env
+.env.local
+.venv/
+__pycache__/
+node_modules/
+dist/
+*.pyc
 
 # Detailed research audit artifacts
 results/raw_dataset_hashes.csv

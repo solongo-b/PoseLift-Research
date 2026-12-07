@@ -2,6 +2,7 @@ import csv
 import json
 import os
 from pathlib import Path
+from typing import Literal
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -48,3 +49,23 @@ def questions():
 @app.post('/api/analyze')
 def analyze():
     raise HTTPException(503, 'ML inference unavailable: trained weights and matching preprocessing are required.')
+
+
+class DemoExplanationRequest(BaseModel):
+    mode: Literal['demo']
+    score: float = Field(ge=0, le=1)
+
+@app.post('/api/explain')
+def explain(body: DemoExplanationRequest):
+    # Only synthetic examples are accepted until an inference pipeline is connected.
+    question = (f'Энэ нь зөвхөн зохиомол UI demo жишээ: {body.score:.1%} гэсэн '
+                'жишээ anomaly score дэлгэцэд харагдаж байна. Бодит загварын үр дүн биш. '
+                'Мэдлэгийн сангийн safety, limitations, anomaly score мэдээлэлд тулгуурлан '
+                'анхааруулгыг хэрхэн ойлгохыг Монгол хэлээр 2-3 өгүүлбэрээр тайлбарла. '
+                'Оноог хулгайн магадлал гэж тайлбарлахгүй, хүний үйлдэл болон санааг '
+                'таамаглахгүй, бичлэг шинжилсэн гэж бүү хэл. ML inference холбогдоогүйг дурд.')
+    try:
+        result = ask(question)
+    except AIUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from None
+    return {**result, 'mode': 'demo', 'inference_ready': False}
